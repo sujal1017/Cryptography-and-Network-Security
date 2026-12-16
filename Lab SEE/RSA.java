@@ -1,37 +1,23 @@
+import java.math.BigInteger;
 import java.util.Scanner;
 public class RSA {
-    static int power(int base, int exp, int n) {
-        int result = 1;
-        for (int i = 0; i < exp; i++) {
-            result = (result * base) % n;
-        }
-        return result;
-    }
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         System.out.print("Enter prime number p: ");
-        int p = sc.nextInt();
+        BigInteger p = sc.nextBigInteger();
         System.out.print("Enter prime number q: ");
-        int q = sc.nextInt();
-        int n = p * q;
-        int phi = (p - 1) * (q - 1);
+        BigInteger q = sc.nextBigInteger();
+        BigInteger n = p.multiply(q);
+        BigInteger phi = p.subtract(BigInteger.ONE).multiply(q.subtract(BigInteger.ONE));
         System.out.print("Enter public key e: ");
-        int e = sc.nextInt();
-        int d = 0;
-        for (int i = 1; i < phi; i++) {
-            if ((e * i) % phi == 1) {
-                d = i;
-                break;
-            }
-        }
-        if (d == 0) {
-            System.out.println("Invalid key");
-            return;
-        }
+        BigInteger e = sc.nextBigInteger();
+        BigInteger d = e.modInverse(phi);
         System.out.print("Enter message: ");
-        int msg = sc.nextInt();
-        int enc = power(msg, e, n);
-        int dec = power(enc, d, n);
+        BigInteger m = sc.nextBigInteger();
+
+        BigInteger enc = m.modPow(e, n);
+
+        BigInteger dec = enc.modPow(d, n);
         System.out.println("Public key: " + e + ", " + n);
         System.out.println("Private key: " + d + ", " + n);
         System.out.println("Encrypted: " + enc);
